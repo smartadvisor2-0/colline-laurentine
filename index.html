@@ -19,7 +19,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                       serif: ['Playfair Display', 'serif'],
                         script: ['Sacramento', 'cursive'],
                     },
                     colors: {
@@ -562,6 +562,34 @@
 
     <!-- Script Interattivi -->
     <script>
+        // Fallback intelligente per GitHub Pages (gestisce maiuscole, spazi, trattini ed estensioni)
+        (function initImageFallback() {
+            const configs = {
+                'logo.png': ['logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp', 'assets/logo.png', 'images/logo.png', 'img/logo.png'],
+                'uliveto CL.jpeg': ['uliveto CL.jpeg', 'uliveto%20CL.jpeg', 'uliveto-cl.jpeg', 'uliveto-cl.jpg', 'uliveto.jpg', 'assets/uliveto CL.jpeg', 'images/uliveto CL.jpeg'],
+                'IMG_9091.jpg': ['IMG_9091.jpg', 'img_9091.jpg', 'IMG_9091.jpeg', 'assets/IMG_9091.jpg', 'images/IMG_9091.jpg'],
+                'IMG_9092.jpg': ['IMG_9092.jpg', 'img_9092.jpg', 'IMG_9092.jpeg', 'assets/IMG_9092.jpg', 'images/IMG_9092.jpg'],
+                'IMG_20221230_185145.jpg': ['IMG_20221230_185145.jpg', 'img_20221230_185145.jpg', 'assets/IMG_20221230_185145.jpg', 'images/IMG_20221230_185145.jpg'],
+                'Screenshot 2026-12-28 093503.jpg': ['Screenshot 2026-12-28 093503.jpg', 'Screenshot%202026-12-28%20093503.jpg', 'Screenshot 2026-12-28 093503.png', 'Screenshot%202026-12-28%20093503.png', 'Screenshot 2026-12-28 093503.jpeg', 'screenshot-2026-12-28-093503.jpg', 'olii-aromatizzati.jpg', 'aromatizzati.jpg', 'assets/Screenshot 2026-12-28 093503.jpg', 'images/Screenshot 2026-12-28 093503.jpg']
+            };
+
+            document.querySelectorAll('img').forEach((img) => {
+                const originalSrc = img.getAttribute('src');
+                const candidates = configs[originalSrc];
+                if (!candidates) return;
+
+                let idx = 0;
+                img.addEventListener('error', function onError() {
+                    idx += 1;
+                    if (idx < candidates.length) {
+                        img.src = candidates[idx];
+                    } else {
+                        img.removeEventListener('error', onError);
+                    }
+                });
+            });
+        })();
+
         // Imposta anno corrente nel footer
         document.getElementById('year').textContent = new Date().getFullYear();
 
