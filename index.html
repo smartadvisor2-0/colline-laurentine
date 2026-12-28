@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oleificio Colline Laurentine | Olio Extravergine d'Oliva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display per i titoli eleganti, Inter per il testo e Sacramento/Dancing Script per il logo corsivo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- FontAwesome per le icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Sacramento', 'cursive'],
+                    },
+                    colors: {
+                        olive: {
+                            50: '#f3f9ea',
+                            100: '#e2f1ce',
+                            200: '#c5e29e',
+                            300: '#9fd064',
+                            400: '#7ab933',
+                            500: '#5d961f',
+                            600: '#487616',
+                            700: '#395c13',
+                            800: '#304c13',
+                            900: '#294013',
+                        },
+                        gold: {
+                            400: '#7ab933',
+                            500: '#5d961f',
+                            600: '#487616',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .luxury-frame {
+            position: relative;
+            background: linear-gradient(145deg, rgba(22, 30, 16, 0.96), rgba(10, 12, 9, 0.98));
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(122, 185, 51, 0.28);
+        }
+        .luxury-frame::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(122, 185, 51, 0.24);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(122, 185, 51, 0.65), transparent);
+        }
+    </style>
+</head>
+<body class="bg-stone-950 text-stone-200 antialiased selection:bg-olive-500/30 selection:text-olive-300">
+
+    <!-- Avviso di aggiornamento societario / e-commerce -->
+    <div class="bg-black text-stone-300 text-xs sm:text-sm py-2.5 px-4 text-center font-light tracking-wider border-b border-olive-400/20">
+        <i class="fa-solid fa-circle-info mr-2 text-olive-400"></i>
+        <span>Il nostro shop online è temporaneamente in manutenzione per aggiornamenti societari. Per ordini e informazioni, </span>
+        <a href="#contatti" class="underline decoration-olive-400/70 underline-offset-4 text-olive-300 hover:text-olive-200 transition-colors font-medium">contattaci direttamente qui</a>.
+    </div>
+
+    <!-- Header / Navigazione (Banner tutto nero) -->
+    <header class="sticky top-0 z-50 bg-stone-950/95 backdrop-blur-md border-b border-olive-400/20 shadow-2xl shadow-black/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <!-- Inserisci il tuo file logo originale nella stessa cartella chiamandolo logo.png -->
+                    <img src="logo.png" 
+                         alt="Logo Colline Laurentine" 
+                         onerror="this.src='https://placehold.co/100x100/0c0a09/9ab073?text=logo.png'"
+                         class="h-12 w-auto rounded-xl object-contain bg-black p-1 border border-olive-400/35 shadow-md group-hover:border-olive-300/70 group-hover:scale-105 transition-all">
+                    <div class="flex flex-col">
+                        <span class="font-script text-3xl leading-none text-white tracking-wide">colline laurentine</span>
+                        <span class="text-[9px] uppercase tracking-[0.3em] text-olive-400 font-medium mt-0.5 ml-1">Oleificio</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-300">
+                    <a href="#chi-siamo" class="hover:text-olive-300 transition-colors">Chi Siamo</a>
+                    <a href="#prodotti" class="hover:text-olive-300 transition-colors">I Nostri Prodotti</a>
+                    <a href="#dove-siamo" class="hover:text-olive-300 transition-colors">Dove Siamo</a>
+                    <a href="#contatti" class="bg-gradient-to-r from-olive-500 to-olive-400 text-stone-950 px-5 py-2.5 rounded-full hover:from-olive-400 hover:to-olive-300 transition-all shadow-lg shadow-olive-900/40 font-semibold tracking-wide">
+                        Contattaci
+                    </a>
+                </nav>
+
+                <!-- Bottone Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-olive-400 focus:outline-none" aria-label="Apri menu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-950 border-t border-olive-400/20 px-4 pt-2 pb-6 space-y-3 shadow-2xl">
+            <a href="#chi-siamo" class="block py-2 text-stone-200 hover:text-olive-300 font-medium mobile-link">Chi Siamo</a>
+            <a href="#prodotti" class="block py-2 text-stone-200 hover:text-olive-300 font-medium mobile-link">I Nostri Prodotti</a>
+            <a href="#dove-siamo" class="block py-2 text-stone-200 hover:text-olive-300 font-medium mobile-link">Dove Siamo</a>
+            <a href="#contatti" class="block text-center bg-olive-400 text-stone-950 px-5 py-3 rounded-xl font-semibold mt-4 mobile-link">Contattaci Ora</a>
+        </div>
+    </header>
+
+    <!-- Sezione Hero -->
+    <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-stone-950">
+        <!-- Immagine di sfondo: salva il file allegato nella stessa cartella come "uliveto CL.jpeg" -->
+        <img src="uliveto CL.jpeg" 
+             alt="Uliveto Colline Laurentine" 
+             onerror="this.src='https://placehold.co/1920x1080/0c0a09/9ab073?text=Salva+foto+come+uliveto+CL.jpeg'"
+             class="absolute inset-0 w-full h-full object-cover opacity-90">
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/15 to-stone-950/65"></div>
+
+        <!-- Scritta corsiva in risalto in basso a destra come richiesto -->
+        <div class="absolute bottom-6 right-6 sm:bottom-10 sm:right-12 z-20 pointer-events-none select-none text-right px-4 py-1.5 rounded-full bg-stone-950/45 backdrop-blur-sm border border-olive-300/25">
+            <span class="font-script text-4xl sm:text-5xl lg:text-6xl text-olive-200 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] tracking-wide">
+                colline laurentine
+            </span>
+        </div>
+    </section>
+
+    <!-- Sezione Chi Siamo (Dall'interno della brochure) -->
+    <section id="chi-siamo" class="py-24 sm:py-32 bg-stone-950 relative">
+        <div class="section-divider max-w-5xl mx-auto mb-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1 rounded-full border border-olive-400/30 bg-olive-900/30 text-olive-300 font-medium uppercase tracking-[0.25em] text-[11px]">La Nostra Storia</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-4 mb-5 leading-tight">
+                    Tra le colline del Sannio
+                </h2>
+                <p class="font-serif italic text-stone-300 text-lg sm:text-xl">
+                    “poi scivolammo tra valli fiorite dove all’olio si abbraccia la vite”
+                    <span class="block text-sm not-italic font-sans text-olive-400 font-medium mt-2 tracking-wide">— F. De André, 1981</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+                <!-- Colonna Sinistra: Storia del Territorio -->
+                <div class="space-y-5 text-stone-300 leading-relaxed text-[15px]">
+                    <p>
+                        Tra le colline del Sannio, terre impregnate dalle antiche culture sannite e longobarde, si dispiega oggi uno dei più importanti comprensori di olivicoltura del Mezzogiorno d'Italia, con una millenaria tradizione di eccellenza nella produzione di olio.
+                    </p>
+                    <p>
+                        Il Sannio, territorio magico legato a questa tradizionale coltivazione, esprime la sua grande vocazione olivicola nei profumi e nelle suggestioni uniche dei suoi prodotti. L'origine di questa magia è nelle condizioni climatiche favorevoli e nel patrimonio di antiche varietà di olio, unicamente presenti in questo territorio.
+                    </p>
+                    <p>
+                        San Lorenzo Maggiore ben si colloca in questa magica cornice della natura. L'olio del Sannio, riscoperto da recenti studi e ricerche, negli ultimi anni ha riservato piacevoli sorprese a consumatori, operatori ed esperti, guadagnando rapidamente una posizione ai vertici del panorama qualitativo nazionale.
+                    </p>
+                    <div class="luxury-frame p-7 rounded-3xl border border-olive-400/25 mt-8">
+                        <p class="text-olive-200 font-serif italic text-base leading-relaxed">
+                            "La nostra azienda, con oltre 1.800 piante di olive millenarie ed un frantoio tecnologicamente all'avanguardia, ma nel pieno rispetto della tradizione, è l'espressione più autentica di questi luoghi."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: Le 3 Varietà Tipiche -->
+                <div class="space-y-6">
+                    <p class="text-stone-300 leading-relaxed text-[15px]">
+                        Lo sforzo realizzato negli ultimi anni nel valorizzare le antiche varietà, nel razionalizzare le tecniche di raccolta e trasporto in frantoio, nell'innovare i sistemi di estrazione e conservazione del prodotto per preservare tutti gli aromi delle olive, ha fatto crescere le qualità organolettiche della produzione olearia delle tre varietà principali del territorio beneventano:
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Ortice -->
+                        <div class="p-6 rounded-2xl bg-gradient-to-br from-stone-900/95 to-stone-950 border border-olive-400/20 hover:border-olive-400/50 transition-colors">
+                            <h3 class="font-serif text-xl font-bold text-olive-300 mb-1.5">Ortice</h3>
+                            <p class="text-sm text-stone-300 leading-relaxed">
+                                A maturazione medio-tardiva, fornisce oli dall'aroma fruttato intenso, con chiare note amare e piccanti. Buona dotazione fenolica e tipici sentori di erba e pomodoro verde.
+                            </p>
+                        </div>
+
+                        <!-- Ortolana -->
+                        <div class="p-6 rounded-2xl bg-gradient-to-br from-stone-900/95 to-stone-950 border border-olive-400/20 hover:border-olive-400/50 transition-colors">
+                            <h3 class="font-serif text-xl font-bold text-olive-300 mb-1.5">Ortolana <span class="text-sm font-sans font-normal text-stone-400">(detta anche Melella)</span></h3>
+                            <p class="text-sm text-stone-300 leading-relaxed">
+                                Denominata così dai vecchi olivicoltori perché caratterizzata da aromi freschi di vegetali e mela verde. Fornisce un olio molto fluido e delicato, unico, profumatissimo, ma facilmente soggetto ad ossidazione se non conservato opportunamente.
+                            </p>
+                        </div>
+
+                        <!-- Racioppella -->
+                        <div class="p-6 rounded-2xl bg-gradient-to-br from-stone-900/95 to-stone-950 border border-olive-400/20 hover:border-olive-400/50 transition-colors">
+                            <h3 class="font-serif text-xl font-bold text-olive-300 mb-1.5">Racioppella</h3>
+                            <p class="text-sm text-stone-300 leading-relaxed">
+                                Un'oliva dal frutto molto piccolo, da cui si ottiene un olio dal fruttato intenso e leggero, dal sentore di erba.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione Prodotti -->
+    <section id="prodotti" class="py-24 sm:py-32 bg-black relative">
+        <div class="section-divider max-w-5xl mx-auto mb-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1 rounded-full border border-olive-400/30 bg-olive-900/30 text-olive-300 font-medium uppercase tracking-[0.25em] text-[11px]">La Nostra Produzione</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-4 mb-4">I Nostri Prodotti</h2>
+                <p class="text-stone-400">
+                    Scopri la nostra selezione di olio extravergine d'oliva. Disponibile in diversi formati per uso domestico, regali o ristorazione.
+                </p>
+            </div>
+
+            <!-- Griglia Prodotti -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Prodotto 1: Premium -->
+                <div class="luxury-frame rounded-3xl overflow-hidden hover:border-olive-300/60 transition-all duration-300 border border-olive-400/25 flex flex-col group">
+                    <div class="h-72 bg-black relative overflow-hidden flex items-center justify-center border-b border-olive-400/15">
+                        <!-- Salva l'immagine allegata come "IMG_9091.jpg" nella stessa cartella -->
+                        <img src="IMG_9091.jpg" 
+                             alt="Olio EVO cultivar Ortolana qualità Premium"
+                             onerror="this.src='https://placehold.co/600x500/0c0a09/9ab073?text=IMG_9091.jpg'"
+                             class="w-full h-full object-contain p-5 group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-stone-950/90 border border-olive-400/40 text-olive-300 text-[11px] uppercase tracking-wider font-semibold px-3.5 py-1 rounded-full shadow-sm">
+                            Quality Premium
+                        </span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Olio EVO cultivar Ortolana</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-5 flex-1">
+                            Qualità <strong class="text-olive-300">Premium</strong>. Il nostro olio di punta, 100% Made in Italy, ottenuto dalla cultivar autoctona Ortolana raccolta nelle nostre colline del Sannio.
+                        </p>
+                        <!-- Menu a tendina formato tanica -->
+                        <div class="mb-5">
+                            <label for="formato-premium" class="block text-xs font-semibold text-olive-300 uppercase tracking-wider mb-1.5">Seleziona formato tanica</label>
+                            <select id="formato-premium" class="w-full px-3.5 py-2.5 rounded-xl border border-olive-400/30 bg-stone-950 text-sm text-stone-100 focus:outline-none focus:ring-2 focus:ring-olive-400">
+                                <option value="3lt">Tanica da 3 lt</option>
+                                <option value="5lt">Tanica da 5 lt</option>
+                                <option value="10lt">Tanica da 10 lt</option>
+                                <option value="1lt">Tanica da 1 lt (su richiesta)</option>
+                                <option value="2lt">Tanica da 2 lt (su richiesta)</option>
+                            </select>
+                        </div>
+                        <div class="pt-4 border-t border-olive-400/15 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-500 line-through mr-2">15,00 € / lt</span>
+                                <span class="text-lg font-bold text-olive-300">12,00 € / lt</span>
+                            </div>
+                            <a href="#contatti" class="text-olive-300 text-sm font-semibold hover:text-olive-200 transition-colors">
+                                Ordina ora <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prodotto 2: Standard -->
+                <div class="luxury-frame rounded-3xl overflow-hidden hover:border-olive-300/60 transition-all duration-300 border border-olive-400/25 flex flex-col group">
+                    <div class="h-72 bg-black relative overflow-hidden flex items-center justify-center border-b border-olive-400/15">
+                        <!-- Salva l'immagine allegata come "IMG_9092.jpg" nella stessa cartella -->
+                        <img src="IMG_9092.jpg" 
+                             alt="Olio EVO qualità Standard"
+                             onerror="this.src='https://placehold.co/600x500/0c0a09/9ab073?text=IMG_9092.jpg'"
+                             class="w-full h-full object-contain p-5 group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-stone-950/90 border border-olive-400/30 text-stone-200 text-[11px] uppercase tracking-wider font-semibold px-3.5 py-1 rounded-full shadow-sm">
+                            Standard Quality
+                        </span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Olio EVO qualità Standard</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-5 flex-1">
+                            Il classico olio extravergine d'oliva di <strong class="text-olive-300">Colline Laurentine</strong>, 100% Made in Italy, ideale per l'uso quotidiano in cucina con la garanzia del nostro frantoio.
+                        </p>
+                        <!-- Menu a tendina formato tanica -->
+                        <div class="mb-5">
+                            <label for="formato-standard" class="block text-xs font-semibold text-olive-300 uppercase tracking-wider mb-1.5">Seleziona formato tanica</label>
+                            <select id="formato-standard" class="w-full px-3.5 py-2.5 rounded-xl border border-olive-400/30 bg-stone-950 text-sm text-stone-100 focus:outline-none focus:ring-2 focus:ring-olive-400">
+                                <option value="3lt">Tanica da 3 lt</option>
+                                <option value="5lt">Tanica da 5 lt</option>
+                                <option value="10lt">Tanica da 10 lt</option>
+                                <option value="1lt">Tanica da 1 lt (su richiesta)</option>
+                                <option value="2lt">Tanica da 2 lt (su richiesta)</option>
+                            </select>
+                        </div>
+                        <div class="pt-4 border-t border-olive-400/15 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-500 line-through mr-2">12,00 € / lt</span>
+                                <span class="text-lg font-bold text-olive-300">8,50 € / lt</span>
+                            </div>
+                            <a href="#contatti" class="text-olive-300 text-sm font-semibold hover:text-olive-200 transition-colors">
+                                Ordina ora <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prodotto 3: STARTER KIT -->
+                <div class="luxury-frame rounded-3xl overflow-hidden hover:border-olive-300/60 transition-all duration-300 border border-olive-400/25 flex flex-col group">
+                    <div class="h-72 bg-black relative overflow-hidden border-b border-olive-400/15">
+                        <!-- Salva l'immagine allegata come "IMG_20221230_185145.jpg" nella stessa cartella -->
+                        <img src="IMG_20221230_185145.jpg" 
+                             alt="Starter Kit Colline Laurentine"
+                             onerror="this.src='https://placehold.co/600x500/0c0a09/9ab073?text=IMG_20221230_185145.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-olive-400 text-stone-950 text-[11px] uppercase tracking-wider font-bold px-3.5 py-1 rounded-full shadow-sm">
+                            Gratuito
+                        </span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">STARTER KIT</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-6 flex-1">
+                            Cofanetto degustazione in legno con la nostra selezione <strong class="text-olive-300">Quality Premium</strong> e <strong class="text-olive-300">Standard Quality</strong> per scoprire i sapori autentici del frantoio. Paghi solo la spedizione.
+                        </p>
+                        <div class="pt-4 border-t border-olive-400/15 flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-bold text-olive-300 block leading-tight">0,00 €</span>
+                                <span class="text-[11px] text-stone-400">+ 12,90 € spedizione</span>
+                            </div>
+                            <a href="#contatti" class="text-olive-300 text-sm font-semibold hover:text-olive-200 transition-colors">
+                                Richiedi ora <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prodotto 4: Olii Aromatizzati -->
+                <div class="luxury-frame rounded-3xl overflow-hidden hover:border-olive-300/60 transition-all duration-300 border border-olive-400/25 flex flex-col group">
+                    <div class="h-72 bg-black relative overflow-hidden border-b border-olive-400/15">
+                        <!-- Salva l'immagine allegata come "Screenshot 2026-12-28 093503.jpg" nella stessa cartella -->
+                        <img src="Screenshot 2026-12-28 093503.jpg" 
+                             alt="Olii Aromatizzati in boccette monouso"
+                             onerror="this.src='https://placehold.co/600x500/0c0a09/9ab073?text=Olii+Aromatizzati'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-stone-950/90 border border-olive-400/40 text-olive-300 text-[11px] uppercase tracking-wider font-semibold px-3.5 py-1 rounded-full shadow-sm">
+                            Su Richiesta
+                        </span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Olii Aromatizzati</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-6 flex-1">
+                            Olio EVO aromatizzato a <strong class="text-olive-300">Curcuma</strong>, <strong class="text-olive-300">Peperoncino</strong> e <strong class="text-olive-300">Limone di Sorrento</strong>. Realizzati esclusivamente <strong class="text-white">su richiesta</strong> in pratiche boccette monouso.
+                        </p>
+                        <div class="pt-4 border-t border-olive-400/15 flex items-center justify-between">
+                            <div>
+                                <span class="text-sm font-semibold text-olive-300">Su richiesta</span>
+                                <span class="block text-[11px] text-stone-400">Boccette monouso</span>
+                            </div>
+                            <a href="#contatti" class="text-olive-300 text-sm font-semibold hover:text-olive-200 transition-colors">
+                                Contattaci <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Informativo Vendita Diretta -->
+            <div class="mt-14 luxury-frame border border-olive-400/25 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-olive-500/15 border border-olive-400/35 text-olive-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-truck-fast text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif font-semibold text-white text-lg">Acquista direttamente in frantoio o su ordinazione</h4>
+                        <p class="text-stone-400 text-sm">In attesa del ripristino dello shop online, accettiamo ordini telefonici, via email e ritiri in sede.</p>
+                    </div>
+                </div>
+                <a href="#contatti" class="shrink-0 bg-olive-400 hover:bg-olive-300 text-stone-950 px-7 py-3 rounded-full text-sm font-semibold transition-colors tracking-wide">
+                    Ordina Ora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione Dove Siamo & Contatti -->
+    <section id="dove-siamo" class="py-24 sm:py-32 bg-stone-950 relative">
+        <div class="section-divider max-w-5xl mx-auto mb-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                
+                <!-- Informazioni e Come Raggiungerci -->
+                <div>
+                    <span class="inline-block px-4 py-1 rounded-full border border-olive-400/30 bg-olive-900/30 text-olive-300 font-medium uppercase tracking-[0.25em] text-[11px]">Dove Siamo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-4 mb-6">
+                        Vieni a trovarci in frantoio
+                    </h2>
+                    <p class="text-stone-300 leading-relaxed mb-8">
+                        Saremo felici di accoglierti nel nostro oleificio per farti assaggiare l'olio nuovo, raccontarti i segreti della molitura e aiutarti a scegliere il formato più adatto alle tue esigenze.
+                    </p>
+
+                    <div class="space-y-6 mb-10">
+                        <!-- Come Raggiungerci (dalla brochure) -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-900 border border-olive-400/30 text-olive-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-route text-lg"></i>
+                            </div>
+                            <div class="space-y-2 text-sm text-stone-300">
+                                <h3 class="font-semibold text-white text-base">Come Raggiungerci</h3>
+                                <p>
+                                    <strong class="text-olive-300">Dalla A1 (Milano - Napoli):</strong> uscire a Caianello, quindi prendere la SS372 Caianello - Benevento ed uscire allo svincolo di <strong class="text-white">PAUPISI</strong>.
+                                </p>
+                                <p>
+                                    <strong class="text-olive-300">Dalla A16 (Napoli - Bari):</strong> uscire allo svincolo di Benevento (Castel del Lago) e dirigersi verso Benevento direzione Caianello. Uscire allo svincolo di <strong class="text-white">PAUPISI</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Indirizzo -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-900 border border-olive-400/30 text-olive-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white">Indirizzo</h3>
+                                <p class="text-stone-300 text-sm mt-1">
+                                    Oleificio Colline Laurentine<br>
+                                    Via Castagna, 3 - 82034 - San Lorenzo Maggiore (BN)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Telefono, WhatsApp & Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-900 border border-olive-400/30 text-olive-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white">Telefono, WhatsApp & Email</h3>
+                                <p class="text-stone-300 text-sm mt-1 space-y-1">
+                                    <span class="block">Cell / WhatsApp: <a href="https://wa.me/393273135141" target="_blank" class="text-olive-300 hover:text-olive-200 underline">327 313 5141</a></span>
+                                    <span class="block">Email: <a href="mailto:collinelaurentine@gmail.com" class="text-olive-300 hover:text-olive-200 underline">collinelaurentine@gmail.com</a></span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Social -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-900 border border-olive-400/30 text-olive-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-share-nodes text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white">Seguici sui Social</h3>
+                                <div class="flex flex-wrap gap-4 mt-2 text-sm text-stone-200">
+                                    <a href="https://www.facebook.com" target="_blank" class="inline-flex items-center gap-2 hover:text-olive-300 transition-colors font-medium">
+                                        <i class="fa-brands fa-facebook text-olive-400 text-lg"></i> COLLINE LAURENTINE
+                                    </a>
+                                    <a href="https://www.instagram.com/colline_laurentine" target="_blank" class="inline-flex items-center gap-2 hover:text-olive-300 transition-colors font-medium">
+                                        <i class="fa-brands fa-instagram text-olive-400 text-lg"></i> @colline_laurentine
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mappa Interattiva Google Maps Embed -->
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-olive-400/30 h-64 bg-stone-900 relative">
+                        <iframe 
+                            title="Mappa Colline Laurentine"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24034.43792761094!2d14.6061!3d41.2483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133a5e7e2b9b0b0b%3A0x400f7b1a0c0c0c0!2sSan%20Lorenzo%20Maggiore%20BN!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Modulo di Contatto -->
+                <div id="contatti" class="luxury-frame p-8 sm:p-10 rounded-3xl border border-olive-400/30 shadow-2xl h-fit">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">Scrivici un messaggio</h3>
+                    <p class="text-stone-400 text-sm mb-8">
+                        Hai domande sui nostri prodotti, vuoi conoscere i prezzi aggiornati o prenotare una visita in frantoio? Compila il modulo qui sotto.
+                    </p>
+
+                    <form id="contact-form" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-olive-300 mb-1.5">Nome e Cognome</label>
+                            <input type="text" id="name" required placeholder="Mario Rossi" 
+                                   class="w-full px-4 py-3 rounded-xl border border-olive-400/25 bg-stone-950 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-olive-400 transition-shadow">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-olive-300 mb-1.5">Email</label>
+                                <input type="email" id="email" required placeholder="mario@esempio.it" 
+                                       class="w-full px-4 py-3 rounded-xl border border-olive-400/25 bg-stone-950 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-olive-400 transition-shadow">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-olive-300 mb-1.5">Telefono (opzionale)</label>
+                                <input type="tel" id="phone" placeholder="+39 333 1234567" 
+                                       class="w-full px-4 py-3 rounded-xl border border-olive-400/25 bg-stone-950 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-olive-400 transition-shadow">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-olive-300 mb-1.5">Come possiamo aiutarti?</label>
+                            <textarea id="message" rows="4" required placeholder="Vorrei ricevere informazioni sui formati e prezzi dell'olio extravergine..." 
+                                      class="w-full px-4 py-3 rounded-xl border border-olive-400/25 bg-stone-950 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-olive-400 transition-shadow resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-olive-500 to-olive-400 hover:from-olive-400 hover:to-olive-300 text-stone-950 font-semibold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 tracking-wide">
+                            <span>Invia Richiesta</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+
+                    <!-- Messaggio di conferma (sostituisce alert) -->
+                    <div id="form-success" class="hidden mt-6 p-4 rounded-xl bg-stone-950 border border-olive-400/40 text-olive-300 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-olive-400 text-lg mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold text-white">Grazie per averci contattato!</p>
+                            <p class="mt-0.5 text-stone-300">Abbiamo ricevuto il tuo messaggio. Ti risponderemo il prima possibile.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-stone-300 py-12 border-t border-olive-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div class="flex flex-col items-center md:items-start">
+                <span class="font-script text-3xl text-white leading-none">colline laurentine</span>
+                <p class="text-xs text-stone-400 mt-1">Tradizione olearia e qualità da quattro generazioni</p>
+            </div>
+            <div class="flex items-center gap-6 text-sm">
+                <a href="#chi-siamo" class="hover:text-olive-300 transition-colors">Chi Siamo</a>
+                <a href="#prodotti" class="hover:text-olive-300 transition-colors">Prodotti</a>
+                <a href="#dove-siamo" class="hover:text-olive-300 transition-colors">Dove Siamo</a>
+            </div>
+            <div class="text-xs text-stone-500">
+                &copy; <span id="year"></span> Colline Laurentine. Tutti i diritti riservati.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner Cookie fisso in basso a destra -->
+    <div id="cookie-banner" class="fixed bottom-4 right-4 z-50 w-[calc(100%-2rem)] max-w-sm luxury-frame border border-olive-400/35 rounded-2xl shadow-2xl p-5 transition-all duration-300">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-olive-500/15 border border-olive-400/35 text-olive-300 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-cookie-bite text-lg"></i>
+            </div>
+            <div>
+                <h4 class="font-serif font-bold text-white text-base">Informativa sui Cookie</h4>
+                <p class="text-xs text-stone-300 mt-1 leading-relaxed">
+                    Utilizziamo cookie tecnici per garantire il corretto funzionamento della pagina. Puoi accettare o rifiutare liberamente.
+                </p>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 mt-4">
+            <button id="cookie-decline" class="px-4 py-2 rounded-xl text-xs font-medium text-stone-300 bg-stone-800 hover:bg-stone-700 transition-colors">
+                Rifiuta
+            </button>
+            <button id="cookie-accept" class="px-4 py-2 rounded-xl text-xs font-semibold text-stone-950 bg-olive-400 hover:bg-olive-300 transition-colors shadow-sm">
+                Accetta
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Interattivi -->
+    <script>
+        // Imposta anno corrente nel footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Gestione Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Gestione invio Modulo di Contatto collegato alla mail collinelaurentine@gmail.com
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            const subject = encodeURIComponent(`Richiesta dal sito - ${name}`);
+            const body = encodeURIComponent(
+                `Nome: ${name}\nEmail: ${email}\nTelefono: ${phone || 'Non indicato'}\n\nMessaggio:\n${message}`
+            );
+
+            // Apre il client di posta dell'utente verso collinelaurentine@gmail.com
+            window.location.href = `mailto:collinelaurentine@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Mostra il box di successo
+            formSuccess.classList.remove('hidden');
+            
+            // Resetta i campi del modulo
+            contactForm.reset();
+
+            // Nascondi il messaggio dopo 6 secondi
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 6000);
+        });
+
+        // Gestione Banner Cookie (fisso per 5 minuti, sparisce subito su Accetta o Rifiuta)
+        const cookieBanner = document.getElementById('cookie-banner');
+        const cookieAccept = document.getElementById('cookie-accept');
+        const cookieDecline = document.getElementById('cookie-decline');
+
+        function hideCookieBanner() {
+            if (cookieBanner) {
+                cookieBanner.style.display = 'none';
+            }
+        }
+
+        // Nasconde immediatamente se l'utente accetta o rifiuta
+        cookieAccept.addEventListener('click', hideCookieBanner);
+        cookieDecline.addEventListener('click', hideCookieBanner);
+
+        // Nasconde automaticamente dopo 5 minuti (300.000 millisecondi)
+        setTimeout(hideCookieBanner, 5 * 60 * 1000);
+    </script>
+</body>
+</html>
